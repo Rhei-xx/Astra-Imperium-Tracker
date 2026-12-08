@@ -98,22 +98,22 @@ export function SettingsTab() {
             <ol className="small" style={{ paddingLeft: 20 }}>
               <li>
                 Open{' '}
-                <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
-                  GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token
+                <a href="https://github.com/settings/tokens/new?scopes=gist&description=Astra%20tracker" target="_blank" rel="noreferrer">
+                  GitHub → Settings → Developer settings → Tokens (classic) → Generate new token
                 </a>
-                .
+                . The <b>gist</b> box is already ticked.
               </li>
               <li>
-                Name it "Astra tracker" and set an expiration. Under <b>Permissions → Account permissions</b>, set <b>Gists</b> to <b>Read and write</b>. Nothing else is needed.
+                Set an expiration and leave <b>gist</b> as the only scope. It gives access to your Gists only, not to any repository.
               </li>
-              <li>Generate it, copy the token, and paste it below. Do the same paste on each device (or create one token per device).</li>
+              <li>Generate it, copy the token, and paste it below. Do the same paste on each device.</li>
             </ol>
             <p className="tiny muted">
-              A classic token with only the <code>gist</code> scope also works. The token is stored only in this browser and is sent only to api.github.com.
+              Use a classic token: fine-grained tokens don't reliably offer Gist access. The token is stored only in this browser and is sent only to api.github.com.
             </p>
             <label className="field">
               <span>GitHub token</span>
-              <input type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="github_pat_…" />
+              <input type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="ghp_…" />
             </label>
             <button className="btn primary block" disabled={!token.trim() || busy} onClick={doConnect}>
               {busy ? 'Connecting…' : 'Connect & sync'}

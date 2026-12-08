@@ -25,7 +25,7 @@ An unofficial, fan-made companion app for *Astra Imperium*, the solo game by Rap
 
 ## Sync between devices
 
-1. Create a token on GitHub: *Settings → Developer settings → Fine-grained tokens → Generate new token*. Under *Account permissions* set **Gists** to **Read and write**. Nothing else is needed. A classic token with only the `gist` scope also works.
+1. Create a classic token on GitHub: [Settings → Developer settings → Tokens (classic) → Generate new token](https://github.com/settings/tokens/new?scopes=gist&description=Astra%20tracker). Leave **gist** as the only scope. It gives access to your Gists only, not to any repository.
 2. In the app, open **Settings** and paste the token. The app finds its Gist, or creates one.
 3. Do the same on each device.
 

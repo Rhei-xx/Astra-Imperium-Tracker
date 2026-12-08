@@ -108,7 +108,7 @@ async function api<T>(path: string, init: RequestInit = {}, token = useSync.getS
   if (!res.ok) {
     let msg = `GitHub returned ${res.status}`;
     if (res.status === 401) msg = 'GitHub rejected the token (expired or mistyped?).';
-    if (res.status === 403) msg = 'The token lacks Gist access, or GitHub is rate-limiting. Check the token has the Gists (read & write) permission.';
+    if (res.status === 403) msg = 'The token lacks Gist access, or GitHub is rate-limiting. Use a classic token with the gist scope.';
     if (res.status === 404) msg = 'Sync Gist not found. It may have been deleted. Reconnect to create a new one.';
     throw new HttpError(res.status, msg);
   }
